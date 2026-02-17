@@ -26,23 +26,20 @@ public class ParkingLot {
         return spotList;
     }
 
-    public boolean parkVehicle(Vehicle vehicle) {
+    public ParkingSpot parkVehicle(Vehicle vehicle) {
         // Iterate through the valid spot sizes for the vehicle (e.g., for Car: MEDIUM, then LARGE)
         SpotSize[] requiredSpotSizes = vehicle.getValidSpotSizes();
         for (SpotSize requiredSize : requiredSpotSizes) {
             List<ParkingSpot> availableSpots = spots.get(requiredSize);
             for (ParkingSpot spot : availableSpots) {
                 if (spot.isAvailable()) {
-                    spot.occupy();
+                    spot.occupy(vehicle);
                     vehicle.setVehicleSpot(spot);
-                    System.out.println("Vehicle " + vehicle.getName() + " parked in spot " + spot.getSpotNumber() + " (" + spot.getSpotSize() + ").");
-                    return true;
+                    return spot;
                 }
             }
         }
-
-        System.out.println("No free spot available to park vehicle " + vehicle.getName());
-        return false;
+        return null;
     }
 
     public boolean unParkVehicle(Vehicle vehicle){
@@ -50,10 +47,8 @@ public class ParkingLot {
         if (vehicleSpot != null) {
             vehicleSpot.vacate();
             vehicle.setVehicleSpot(null);
-            System.out.println(vehicleSpot.getSpotNumber() + " is vacated." + " with " + vehicle.getName());
             return true;
         } else {
-            System.out.println(vehicle.getName() + " is not parked.");
             return false;
         }
     }

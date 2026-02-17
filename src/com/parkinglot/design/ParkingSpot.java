@@ -1,26 +1,28 @@
 package com.parkinglot.design;
 
+import com.parkinglot.design.vehicle.Vehicle;
+
 public class ParkingSpot {
-    private int spotNumber;
-    private SpotSize spotSize;
-    private boolean isOccupied;
+    private final int spotNumber;
+    private final SpotSize spotSize;
+    private Vehicle vehicle; // Changed from isOccupied
 
     public ParkingSpot(int spotNumber, SpotSize spotSize) {
         this.spotNumber = spotNumber;
         this.spotSize = spotSize;
-        this.isOccupied = false;
+        this.vehicle = null;
     }
 
     public boolean isAvailable() {
-        return !isOccupied;
+        return vehicle == null;
     }
 
-    public void occupy() {
-        isOccupied = true;
+    public void occupy(Vehicle vehicle) {
+        this.vehicle = vehicle;
     }
 
     public void vacate() {
-        isOccupied = false;
+        this.vehicle = null;
     }
 
     public SpotSize getSpotSize() {
@@ -29,5 +31,9 @@ public class ParkingSpot {
 
     public int getSpotNumber() {
         return spotNumber;
+    }
+
+    public Vehicle getVehicle() {
+        return vehicle;
     }
 }
